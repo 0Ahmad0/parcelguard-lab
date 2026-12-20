@@ -1,0 +1,423 @@
+{
+  "version": 1,
+  "author": "ParcelGuard Lab",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "wokwi-text",
+      "id": "title",
+      "top": -136,
+      "left": -137,
+      "attrs": {
+        "text": "PARCELGUARD  /  REAL-TIME LAB"
+      }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "subtitle",
+      "top": -105,
+      "left": -137,
+      "attrs": {
+        "text": "01  INJECT A JAM     02  MEASURE STOP     03  COMPARE PRIORITIES"
+      }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "legend",
+      "top": -66,
+      "left": -137,
+      "attrs": {
+        "text": "GREEN  RUN      RED  JAM      BLUE  LOAD      AMBER  MISS"
+      }
+    },
+    {
+      "type": "wokwi-arduino-uno",
+      "id": "uno",
+      "top": 105,
+      "left": 0,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-led",
+      "id": "run",
+      "top": -16,
+      "left": -50,
+      "attrs": {
+        "color": "green"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r_run",
+      "top": 42,
+      "left": -56,
+      "attrs": {
+        "value": "330"
+      },
+      "rotate": 90
+    },
+    {
+      "type": "wokwi-led",
+      "id": "fault",
+      "top": -16,
+      "left": 24,
+      "attrs": {
+        "color": "red"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r_fault",
+      "top": 42,
+      "left": 18,
+      "attrs": {
+        "value": "330"
+      },
+      "rotate": 90
+    },
+    {
+      "type": "wokwi-led",
+      "id": "busy",
+      "top": -16,
+      "left": 98,
+      "attrs": {
+        "color": "blue"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r_busy",
+      "top": 42,
+      "left": 92,
+      "attrs": {
+        "value": "330"
+      },
+      "rotate": 90
+    },
+    {
+      "type": "wokwi-led",
+      "id": "miss",
+      "top": -16,
+      "left": 172,
+      "attrs": {
+        "color": "orange"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r_miss",
+      "top": 42,
+      "left": 166,
+      "attrs": {
+        "value": "330"
+      },
+      "rotate": 90
+    },
+    {
+      "type": "wokwi-logic-analyzer",
+      "id": "scope",
+      "top": 31,
+      "left": 321,
+      "attrs": {
+        "filename": "parcelguard.vcd"
+      }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "jam",
+      "top": 334,
+      "left": -124,
+      "attrs": {
+        "color": "red",
+        "key": "J",
+        "bounce": "0",
+        "label": "J  JAM"
+      }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "reset",
+      "top": 334,
+      "left": -8,
+      "attrs": {
+        "color": "green",
+        "key": "R",
+        "bounce": "0",
+        "label": "R  RESET"
+      }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "replay",
+      "top": 334,
+      "left": 115,
+      "attrs": {
+        "color": "blue",
+        "key": "A",
+        "bounce": "0",
+        "label": "A  REPLAY"
+      }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "foot",
+      "top": 412,
+      "left": -137,
+      "attrs": {
+        "text": "100 ms DEADLINE  /  Arduino Uno + FreeRTOS  /  CLASSROOM SIMULATION"
+      }
+    }
+  ],
+  "connections": [
+    [
+      "run:A",
+      "r_run:1",
+      "#18c98c",
+      [
+        "v10"
+      ]
+    ],
+    [
+      "r_run:2",
+      "uno:5",
+      "#18c98c",
+      [
+        "v14",
+        "*"
+      ]
+    ],
+    [
+      "run:C",
+      "uno:GND.1",
+      "black",
+      [
+        "v-13",
+        "h-28",
+        "v89",
+        "*"
+      ]
+    ],
+    [
+      "fault:A",
+      "r_fault:1",
+      "red",
+      [
+        "v10"
+      ]
+    ],
+    [
+      "r_fault:2",
+      "uno:6",
+      "red",
+      [
+        "v14",
+        "*"
+      ]
+    ],
+    [
+      "fault:C",
+      "uno:GND.1",
+      "black",
+      [
+        "v-13",
+        "h-28",
+        "v89",
+        "*"
+      ]
+    ],
+    [
+      "busy:A",
+      "r_busy:1",
+      "blue",
+      [
+        "v10"
+      ]
+    ],
+    [
+      "r_busy:2",
+      "uno:8",
+      "blue",
+      [
+        "v14",
+        "*"
+      ]
+    ],
+    [
+      "busy:C",
+      "uno:GND.1",
+      "black",
+      [
+        "v-13",
+        "h-28",
+        "v89",
+        "*"
+      ]
+    ],
+    [
+      "miss:A",
+      "r_miss:1",
+      "#ffb020",
+      [
+        "v10"
+      ]
+    ],
+    [
+      "r_miss:2",
+      "uno:12",
+      "#ffb020",
+      [
+        "v14",
+        "*"
+      ]
+    ],
+    [
+      "miss:C",
+      "uno:GND.1",
+      "black",
+      [
+        "v-13",
+        "h-28",
+        "v89",
+        "*"
+      ]
+    ],
+    [
+      "uno:2",
+      "scope:D0",
+      "#ef5350",
+      [
+        "v-12",
+        "h224",
+        "v-85",
+        "*"
+      ]
+    ],
+    [
+      "uno:5",
+      "scope:D1",
+      "#18c98c",
+      [
+        "v-25",
+        "h222",
+        "v-55",
+        "*"
+      ]
+    ],
+    [
+      "uno:8",
+      "scope:D2",
+      "#2979ff",
+      [
+        "v-43",
+        "h238",
+        "v-24",
+        "*"
+      ]
+    ],
+    [
+      "uno:12",
+      "scope:D3",
+      "#ffb020",
+      [
+        "v-59",
+        "h214",
+        "*"
+      ]
+    ],
+    [
+      "uno:GND.1",
+      "scope:GND",
+      "black",
+      [
+        "v-72",
+        "h232",
+        "*"
+      ]
+    ],
+    [
+      "jam:1.l",
+      "uno:2",
+      "#ef5350",
+      [
+        "h-15",
+        "v-53",
+        "h-26",
+        "v-175",
+        "*"
+      ]
+    ],
+    [
+      "jam:2.r",
+      "uno:GND.2",
+      "black",
+      [
+        "h13",
+        "v36",
+        "h146",
+        "v-153",
+        "*"
+      ]
+    ],
+    [
+      "reset:1.l",
+      "uno:3",
+      "#18c98c",
+      [
+        "h-15",
+        "v-53",
+        "h-26",
+        "v-175",
+        "*"
+      ]
+    ],
+    [
+      "reset:2.r",
+      "uno:GND.2",
+      "black",
+      [
+        "h13",
+        "v36",
+        "h146",
+        "v-153",
+        "*"
+      ]
+    ],
+    [
+      "replay:1.l",
+      "uno:4",
+      "#2979ff",
+      [
+        "h-15",
+        "v-53",
+        "h-26",
+        "v-175",
+        "*"
+      ]
+    ],
+    [
+      "replay:2.r",
+      "uno:GND.2",
+      "black",
+      [
+        "h13",
+        "v36",
+        "h146",
+        "v-153",
+        "*"
+      ]
+    ],
+    [
+      "uno:7",
+      "uno:2",
+      "#ef5350",
+      [
+        "v-7",
+        "*"
+      ]
+    ]
+  ],
+  "serialMonitor": {
+    "display": "always",
+    "newline": "lf"
+  }
+}
